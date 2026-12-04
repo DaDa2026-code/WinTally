@@ -1,6 +1,6 @@
 <div align="center">
 
-# 课堂积分系统 Pro
+# WinTally
 
 **一款为课堂即时反馈设计的桌面积分板 —— 6 人卡片、一键加减分、自动存档、深浅双主题**
 
@@ -17,9 +17,22 @@
 
 ## 简介
 
-**课堂积分系统 Pro** 是一个单文件运行的 Windows 桌面小程序，面向中小学课堂的即时评价场景。老师上课时打开它，六个学生卡片一字排开，点名、加分、扣分、抽人、排名、导出，一步到位。
+**WinTally** 是一个单文件运行的 Windows 桌面小程序，面向中小学课堂的即时评价场景。老师上课时打开它，六个学生卡片一字排开，点名、加分、扣分、抽人、排名、导出，一步到位。
 
 它不联网、不依赖数据库、不需要安装服务端：所有状态存在同目录一个 `student_data.json` 里，关掉再开自动续分。素材全部为本地 PNG，界面用 `customtkinter` 绘制，支持深浅双主题与高分屏。
+
+当前版本：**V1.0.3**（更名 WinTally，并新增项目官网页面）。
+
+## 项目官网
+
+仓库内 `website/` 目录提供单文件静态官网：
+
+| 文件 | 说明 |
+| :--- | :--- |
+| `website/WinTally.html` | 官网主页面，包含项目介绍、核心功能、积分规则、使用流程、下载与技术说明 |
+| `website/index.html` | Gitee Pages 根目录入口，自动跳转到 WinTally.html |
+
+页面无任何外部依赖，可直接把 `website/` 目录部署到 Gitee Pages 或 GitHub Pages。下载按钮中的 `{{DOWNLOAD_EXE_URL}}` / `{{DOWNLOAD_ZIP_URL}}` 为占位符，上线前替换为实际文件地址。
 
 ## 界面预览
 
@@ -89,7 +102,7 @@ Pillow>=9.0.0
 ### 3. 运行
 
 ```bash
-python 课堂积分系统.py
+python WinTally.py
 ```
 
 首次运行会自动生成 `student_data.json`（6 位「学生1」到「学生6」，分数全 0），双击卡片姓名即可改成真实名单。
@@ -151,16 +164,16 @@ python 课堂积分系统.py
 
 ```bash
 pip install pyinstaller
-pyinstaller -F -w -n "课堂积分系统" --add-data "assets_proc;assets_proc" "课堂积分系统.py"
+pyinstaller -F -w -n "WinTally" --add-data "assets_proc;assets_proc" "WinTally.py"
 ```
 
-产物在 `dist\课堂积分系统.exe`（约 18 MB）。打包后程序通过 `sys._MEIPASS` 找到内嵌素材，而存档仍写在 **exe 同级目录**，所以升级 exe 不会丢分。
+产物在 `dist\WinTally.exe`（约 18 MB）。打包后程序通过 `sys._MEIPASS` 找到内嵌素材，而存档仍写在 **exe 同级目录**，所以升级 exe 不会丢分。
 
 ## 项目结构
 
 ```text
 classroom-score-app/
-├── 课堂积分系统.py              # 主程序，单文件实现全部逻辑
+├── WinTally.py                  # 主程序，单文件实现全部逻辑
 ├── assets_proc/                # 全部视觉素材
 │   ├── avatars/                # 6 张学生头像  student-01 ~ student-06
 │   ├── bg/                     # 2 张背景     bg-light / bg-dark
@@ -194,7 +207,7 @@ classroom-score-app/
 
 | 文件 | 平台 | 说明 |
 | :--- | :--- | :--- |
-| [`ClassroomScoreBoard-v1.0.2.exe`](../../releases/download/v1.0.2/ClassroomScoreBoard-v1.0.2.exe) | Windows 10 / 11 64 位 | 双击即用，无需 Python |
+| [`WinTally-v1.0.3.exe`](../../releases/download/v1.0.3/WinTally-v1.0.3.exe) | Windows 10 / 11 64 位 | 双击即用，无需 Python（发布 v1.0.3 后请上传对应安装包） |
 
 > 首次运行会在 exe 同级目录生成 `student_data.json`。请把它放在可写目录（桌面、文档、D 盘均可），不要放进 `Program Files`；升级版本时保留该文件即可续分。
 
@@ -203,7 +216,7 @@ classroom-score-app/
 <details>
 <summary><b>双击 .py 没反应，直接打开了编辑器？</b></summary>
 
-Windows 默认把 `.py` 关联到编辑器。请在终端执行 `python 课堂积分系统.py`，或改用 Release 里的 exe。
+Windows 默认把 `.py` 关联到编辑器。请在终端执行 `python WinTally.py`，或改用 Release 里的 exe。
 </details>
 
 <details>
@@ -244,7 +257,7 @@ Windows 默认把 `.py` 关联到编辑器。请在终端执行 `python 课堂�
 
 ```bash
 pip install -r requirements.txt
-python 课堂积分系统.py
+python WinTally.py
 ```
 
 Built with Python + [`customtkinter`](https://github.com/TomSchimansky/CustomTkinter) + Pillow. Licensed under MIT. Prebuilt `.exe` is available under [Releases](../../releases).

@@ -3,6 +3,27 @@
 本项目的所有重要变更都记录在此文件。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.3] - 2026-12-04
+
+更名与官网版本。项目正式更名为 WinTally，并新增可独立部署的静态官网页面；桌面端计分逻辑与存档格式保持不变。
+
+### 新增
+
+- 新增 `website/WinTally.html` 单文件项目官网，包含首页、项目、技术三大板块
+- 官网补充 README 中的环境要求、兼容性、存档字段、项目结构与常见问题
+- 官网提供可点击的下载入口（占位符形式，部署前替换地址）与深浅主题切换
+
+### 变更
+
+- 项目更名为 WinTally：主程序 `WinTally.py`、预编译 `WinTally.exe`、PyInstaller 配置同步更名
+- README 中的运行命令、打包命令、产物名与下载说明同步更新
+- 官网默认深色主题，GitHub 仓库入口统一置于页面末尾
+
+### 说明
+
+- GitHub 仓库名 `classroom-score-app` 保持不变
+- 桌面端功能、积分规则与 `student_data.json` 存档格式未改动
+
 ## [1.0.2] - 2026-11-21
 
 界面优化版本。替换窗口控制图标、重构标题栏布局并系统优化视觉层次，功能与操作方式不变。
@@ -106,6 +127,7 @@
 
 - 仓库不再附带真实课堂数据（`student_data.json` 已被忽略并由程序首次运行自动生成）
 
+[1.0.3]: https://github.com/MrYao-repository/classroom-score-app/releases/tag/v1.0.3
 [1.0.2]: https://github.com/MrYao-repository/classroom-score-app/releases/tag/v1.0.2
 [1.0.1]: https://github.com/MrYao-repository/classroom-score-app/releases/tag/v1.0.1
 [1.0.0]: https://github.com/MrYao-repository/classroom-score-app/releases/tag/v1.0.0

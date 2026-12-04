@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-课堂积分系统 Pro —— 带卡通头像 / 图标 / 背景纹理 / 庆祝贴纸
+WinTally —— 带卡通头像 / 图标 / 背景纹理 / 庆祝贴纸
 运行前请确保已安装：customtkinter、Pillow
     pip install customtkinter pillow
 数据自动保存到同目录 student_data.json，关闭再打开自动续分。
@@ -161,7 +161,7 @@ def save_data(data):
 class ScoreApp(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.title("课堂积分系统 Pro")
+        self.title("WinTally")
         # 打开时按当前屏幕分辨率一次性适配（不实时跟随）：限制在安全区间并居中
         sw0, sh0 = self.winfo_screenwidth(), self.winfo_screenheight()
         win_w = max(1260, min(1340, int(sw0 * 0.90)))
@@ -248,7 +248,7 @@ class ScoreApp(ctk.CTk):
         self.header.pack_propagate(False)
 
         self.title_label = ctk.CTkLabel(
-            self.header, text="课堂积分系统 Pro",
+            self.header, text="WinTally",
             font=("微软雅黑", 22, "bold"), text_color="white"
         )
         self.title_label.pack(side="left", padx=(30, 0))
