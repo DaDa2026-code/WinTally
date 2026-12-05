@@ -389,6 +389,12 @@ html[data-theme="dark"] .rule__chips span.is-gold { color: #FCD34D; }
 
 /* ---------- 7. 开源与下载 ---------- */
 .opensource-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; }
+.resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.resource-grid > * { min-width: 0; }
+.resource-grid .repo-card h3, .resource-grid .download-card__head h3 { font-size: 21px; }
+.resource-grid .repo-card__path { font-size: 12px; word-break: break-all; }
+.resource-grid .repo-card__actions .btn { flex: 1 1 auto; }
+.resource-grid .download-card ul { margin-bottom: 0; }
 .repo-card, .download-card { padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--card); }
 .repo-card { background: linear-gradient(135deg, #172554 0%, #1E3A8A 100%); color: #fff; border: 0; }
 html[data-theme="dark"] .repo-card { background: linear-gradient(135deg, #0B1B3A 0%, #173A8F 100%); }
@@ -526,7 +532,7 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
 @media (max-width: 1000px) {
   .hero__grid { gap: 32px; }
   .features-grid, .rules-grid { grid-template-columns: repeat(2, 1fr); }
-  .opensource-grid { grid-template-columns: 1fr; }
+  .opensource-grid, .resource-grid { grid-template-columns: 1fr; }
   .app-body { grid-template-columns: 1fr 180px; }
 }
 @media (max-width: 860px) {
@@ -650,9 +656,8 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
             <a class="btn btn--primary" href="#projects">
               <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg> 了解项目
             </a>
-            <!-- Gitee Pages 部署后把 {{DOWNLOAD_EXE_URL}} 换成实际安装包地址 -->
-            <a class="btn btn--outline" href="{{DOWNLOAD_EXE_URL}}" data-download-placeholder download>
-              <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载 exe
+            <a class="btn btn--outline" href="#downloads">
+              <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载
             </a>
           </div>
           <div class="hero__facts">
@@ -861,38 +866,6 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
     </div>
   </section>
 
-  <!-- ============================ 下载 ============================ -->
-  <section class="section" id="opensource" data-nav="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-download"/></svg> 下载</span>
-        <h2 class="section-head__title">下载 WinTally，<span class="accent">马上开课</span></h2>
-        <p class="section-head__desc">预编译 exe 双击即用；也可以从源码自行运行。部署前按提示替换下载文件地址。</p>
-      </div>
-
-      <div class="opensource-grid" style="grid-template-columns: 1fr;">
-        <div class="download-card reveal">
-          <div class="download-card__head"><h3>快速开始</h3><span class="version-tag">V1.0.3 · 2026-12-04</span></div>
-          <ul>
-            <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>预编译 exe</b>：WinTally-v1.0.3.exe，约 18 MB，Windows 10 / 11 64 位，双击即用。</span></li>
-            <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>更新记录</b>：V1.0.3 为更名与官网版本，桌面端功能保持不变，详见仓库 CHANGELOG.md。</span></li>
-            <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>源码运行</b>：Python 3.9+，依赖 customtkinter≥5.2.0、Pillow≥9.0.0。</span></li>
-          </ul>
-          <!-- ↓ Gitee Pages 下载入口：替换两个占位符后即可直接下载 -->
-          <div class="download-actions">
-            <a class="btn btn--primary" href="{{DOWNLOAD_EXE_URL}}" data-download-placeholder download>
-              <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载安装包 .exe
-            </a>
-            <a class="btn btn--outline" href="{{DOWNLOAD_ZIP_URL}}" data-download-placeholder download>
-              <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载便携版 .zip
-            </a>
-          </div>
-          <p class="download-hint">部署前替换 <code>{{DOWNLOAD_EXE_URL}}</code> / <code>{{DOWNLOAD_ZIP_URL}}</code> 为实际文件地址（推荐相对路径），并移除本行提示。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============================ 技术板块（整理自 README.md） ============================ -->
   <section class="section section--soft" id="tech" data-nav="tech">
     <div class="container">
@@ -950,7 +923,7 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
 
         <div class="tech-panel reveal">
           <h3><svg class="icon icon--sm"><use href="#i-book"/></svg> 项目结构</h3>
-          <div class="code-block"><span class="code-block__label">classroom-score-app/</span><code>├── WinTally.py        # 主程序，单文件实现全部逻辑
+          <div class="code-block"><span class="code-block__label">WinTally/</span><code>├── WinTally.py        # 主程序，单文件实现全部逻辑
 ├── assets_proc/          # 素材：头像 / 背景 / 图标 / 贴纸
 ├── screenshots/          # README 用界面截图
 ├── requirements.txt
@@ -979,39 +952,70 @@ pyinstaller -F -w -n "WinTally" --add-data "assets_proc;assets_proc" "WinTally.p
     </div>
   </section>
 
-  <!-- ============================ GitHub（页面最后的外部入口） ============================ -->
-  <section class="section" id="github" data-nav="projects">
+  <!-- ============================ 下载与仓库（页面末尾统一入口） ============================ -->
+  <section class="section" id="downloads" data-nav="projects">
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-github"/></svg> 开源仓库</span>
-        <h2 class="section-head__title">在 GitHub <span class="accent">找到我们</span></h2>
-        <p class="section-head__desc">源码、更新日志、贡献指南与预编译版本都在仓库中。欢迎 Issue 与 PR。</p>
+        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-download"/></svg> 下载与开源</span>
+        <h2 class="section-head__title">下载 WinTally，<span class="accent">从仓库开始</span></h2>
+        <p class="section-head__desc">预编译安装包与两个平台的开源仓库都在这里。源码、更新日志与贡献指南完整公开。</p>
       </div>
 
-      <div class="opensource-grid">
+      <div class="resource-grid">
+        <!-- 下载入口 -->
+        <div class="download-card reveal">
+          <div class="download-card__head"><h3>下载安装包</h3><span class="version-tag">V1.0.3</span></div>
+          <ul>
+            <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>预编译 exe</b>：WinTally-v1.0.3.exe，Windows 10 / 11 64 位，双击即用。</span></li>
+            <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>源码运行</b>：Python 3.9+，依赖 customtkinter≥5.2.0、Pillow≥9.0.0。</span></li>
+          </ul>
+          <!-- ↓ Gitee Pages 部署前替换两个占位符为实际文件地址 -->
+          <div class="download-actions">
+            <a class="btn btn--primary" href="{{DOWNLOAD_EXE_URL}}" data-download-placeholder download>
+              <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载安装包 .exe
+            </a>
+            <a class="btn btn--outline" href="{{DOWNLOAD_ZIP_URL}}" data-download-placeholder download>
+              <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载便携版 .zip
+            </a>
+          </div>
+          <p class="download-hint">部署前替换 <code>{{DOWNLOAD_EXE_URL}}</code> / <code>{{DOWNLOAD_ZIP_URL}}</code> 为实际文件地址（推荐相对路径），并移除本行提示。</p>
+        </div>
+
+        <!-- GitHub 仓库 -->
         <div class="repo-card reveal">
-          <div class="repo-card__top"><svg class="icon"><use href="#i-github"/></svg> GitHub Repository · MIT License</div>
-          <h3>classroom-score-app</h3>
-          <p>WinTally 的源码仓库，包含完整单文件实现、素材、文档与 CI 工作流。</p>
-          <div class="repo-card__path">https://github.com/MrYao-repository/classroom-score-app</div>
+          <div class="repo-card__top"><svg class="icon"><use href="#i-github"/></svg> GitHub · MIT License</div>
+          <h3>WinTally</h3>
+          <p>主仓库：源码、更新日志、贡献指南与预编译版本。</p>
+          <div class="repo-card__path">https://github.com/MrYao-repository/WinTally</div>
           <div class="repo-card__actions">
-            <a class="btn btn--dark" href="https://github.com/MrYao-repository/classroom-score-app" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-github"/></svg> 打开仓库</a>
-            <a class="btn btn--outline" href="https://github.com/MrYao-repository/classroom-score-app/releases" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-download"/></svg> Releases</a>
-            <a class="btn btn--outline" href="https://github.com/MrYao-repository/classroom-score-app/issues" target="_blank" rel="noopener noreferrer">提交 Issue</a>
+            <a class="btn btn--dark" href="https://github.com/MrYao-repository/WinTally" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-github"/></svg> 打开仓库</a>
+            <a class="btn btn--outline" href="https://github.com/MrYao-repository/WinTally/releases" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-download"/></svg> Releases</a>
           </div>
         </div>
 
-        <div class="download-card reveal">
-          <div class="download-card__head"><h3>从源码启动</h3><span class="version-tag">MIT</span></div>
-          <div class="code-block">
-            <span class="code-block__label">源码运行</span>
-            <code>git clone https://github.com/MrYao-repository/classroom-score-app.git
-cd classroom-score-app
+        <!-- Gitee 仓库 -->
+        <div class="repo-card reveal">
+          <div class="repo-card__top"><svg class="icon"><use href="#i-github"/></svg> Gitee · MIT License</div>
+          <h3>WinTally</h3>
+          <p>国内镜像：v1.0.0 起各版本代码快照与发布记录完整同步。</p>
+          <div class="repo-card__path">https://gitee.com/dada_2026/WinTally</div>
+          <div class="repo-card__actions">
+            <a class="btn btn--dark" href="https://gitee.com/dada_2026/WinTally" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-github"/></svg> 打开仓库</a>
+            <a class="btn btn--outline" href="https://gitee.com/dada_2026/WinTally/releases" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-download"/></svg> 发布记录</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-card reveal" style="margin-top:20px">
+        <div class="download-card__head"><h3>从源码启动</h3><span class="version-tag">MIT</span></div>
+        <div class="code-block">
+          <span class="code-block__label">源码运行</span>
+          <code>git clone https://github.com/MrYao-repository/WinTally.git
+cd WinTally
 pip install -r requirements.txt
 python WinTally.py</code>
-          </div>
-          <p class="download-hint" style="margin-top:12px">仓库名称保持原样，本次仅将本地文件更名为 WinTally。</p>
         </div>
+        <p class="download-hint" style="margin-top:12px">不想装 Python 可直接使用上方安装包；源码方式适合自行修改与二次开发。</p>
       </div>
     </div>
   </section>
@@ -1032,8 +1036,7 @@ python WinTally.py</code>
         <a href="#home">首页</a>
         <a href="#projects">项目</a>
         <a href="#tech">技术</a>
-        <a href="#opensource">下载</a>
-        <a href="https://github.com/MrYao-repository/classroom-score-app" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="#downloads">下载与仓库</a>
       </div>
     </div>
     <div class="footer-bottom">

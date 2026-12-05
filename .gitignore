@@ -2,9 +2,10 @@
 student_data.json
 *.csv
 
-# ---- 构建产物 ----
+# ---- 构建产物 / 本地归档 ----
 build/
 dist/
+archive/
 *.spec
 *.exe
 *.log
