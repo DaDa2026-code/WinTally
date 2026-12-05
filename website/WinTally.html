@@ -29,11 +29,7 @@
      【Gitee Pages 部署】
      1. 将本文件作为仓库根目录的 index.html 提交，Gitee Pages 服务目录选根目录。
      2. 本页无任何外部依赖（字体 / 脚本 / 图片均内联），子路径部署无需改资源地址。
-     3. 【下载链接替换位置】搜索 {{DOWNLOAD_EXE_URL}} 与 {{DOWNLOAD_ZIP_URL}}，
-        替换为实际文件地址。推荐把安装包放进仓库 downloads/ 目录，
-        然后写成相对路径 downloads/WinTally-v1.0.3.exe
-        （相对路径可避免 Gitee Pages 子路径部署时的路径错误）。
-     4. 替换后请删除 data-download-placeholder 属性与下方的占位提示文字。
+     3. 下载链接已指向 GitHub Release v1.0.3 的实际安装包与源码归档，可直接点击下载。
      ============================================================ -->
 <style>
 /* ---------- 1. 设计变量：与桌面程序 THEME 字典保持一致 ---------- */
@@ -969,16 +965,15 @@ pyinstaller -F -w -n "WinTally" --add-data "assets_proc;assets_proc" "WinTally.p
             <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>预编译 exe</b>：WinTally-v1.0.3.exe，Windows 10 / 11 64 位，双击即用。</span></li>
             <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>源码运行</b>：Python 3.9+，依赖 customtkinter≥5.2.0、Pillow≥9.0.0。</span></li>
           </ul>
-          <!-- ↓ Gitee Pages 部署前替换两个占位符为实际文件地址 -->
+          <!-- 下载地址指向 GitHub Release v1.0.3 -->
           <div class="download-actions">
-            <a class="btn btn--primary" href="{{DOWNLOAD_EXE_URL}}" data-download-placeholder download>
+            <a class="btn btn--primary" href="https://github.com/DaDa2026-code/WinTally/releases/download/v1.0.3/WinTally-v1.0.3.exe" download>
               <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载安装包 .exe
             </a>
-            <a class="btn btn--outline" href="{{DOWNLOAD_ZIP_URL}}" data-download-placeholder download>
-              <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载便携版 .zip
+            <a class="btn btn--outline" href="https://github.com/DaDa2026-code/WinTally/archive/refs/tags/v1.0.3.zip" download>
+              <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载源码 .zip
             </a>
           </div>
-          <p class="download-hint">部署前替换 <code>{{DOWNLOAD_EXE_URL}}</code> / <code>{{DOWNLOAD_ZIP_URL}}</code> 为实际文件地址（推荐相对路径），并移除本行提示。</p>
         </div>
 
         <!-- GitHub 仓库 -->
@@ -986,10 +981,10 @@ pyinstaller -F -w -n "WinTally" --add-data "assets_proc;assets_proc" "WinTally.p
           <div class="repo-card__top"><svg class="icon"><use href="#i-github"/></svg> GitHub · MIT License</div>
           <h3>WinTally</h3>
           <p>主仓库：源码、更新日志、贡献指南与预编译版本。</p>
-          <div class="repo-card__path">https://github.com/MrYao-repository/WinTally</div>
+          <div class="repo-card__path">https://github.com/DaDa2026-code/WinTally</div>
           <div class="repo-card__actions">
-            <a class="btn btn--dark" href="https://github.com/MrYao-repository/WinTally" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-github"/></svg> 打开仓库</a>
-            <a class="btn btn--outline" href="https://github.com/MrYao-repository/WinTally/releases" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-download"/></svg> Releases</a>
+            <a class="btn btn--dark" href="https://github.com/DaDa2026-code/WinTally" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-github"/></svg> 打开仓库</a>
+            <a class="btn btn--outline" href="https://github.com/DaDa2026-code/WinTally/releases" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm"><use href="#i-download"/></svg> Releases</a>
           </div>
         </div>
 
@@ -1010,7 +1005,7 @@ pyinstaller -F -w -n "WinTally" --add-data "assets_proc;assets_proc" "WinTally.p
         <div class="download-card__head"><h3>从源码启动</h3><span class="version-tag">MIT</span></div>
         <div class="code-block">
           <span class="code-block__label">源码运行</span>
-          <code>git clone https://github.com/MrYao-repository/WinTally.git
+          <code>git clone https://github.com/DaDa2026-code/WinTally.git
 cd WinTally
 pip install -r requirements.txt
 python WinTally.py</code>
@@ -1069,23 +1064,6 @@ python WinTally.py</code>
       el.classList.add('is-visible');
       clearTimeout(this._timer);
       this._timer = setTimeout(function () { el.classList.remove('is-visible'); }, 6000);
-    }
-  };
-
-  /* ---------- 下载入口：占位符未替换时给出明确提示 ---------- */
-  const Download = {
-    init: function () {
-      $$('[data-download-placeholder]').forEach(function (link) {
-        link.addEventListener('click', function (event) {
-          const href = link.getAttribute('href') || '';
-          if (href.indexOf('{{') !== -1) {
-            event.preventDefault();
-            Toast.show('请先替换下载占位符：' + href.replace(/[{}]/g, ''));
-          } else {
-            Toast.show('开始下载：' + (link.getAttribute('download') || '安装文件'));
-          }
-        });
-      });
     }
   };
 
@@ -1261,7 +1239,6 @@ python WinTally.py</code>
     Navigation.init();
     Reveal.init();
     Filters.init();
-    Download.init();
     Ripple.init();
     ScrollProgress.init();
     CardGlow.init();

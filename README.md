@@ -8,8 +8,8 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white)](#兼容性)
 [![UI](https://img.shields.io/badge/UI-customtkinter-1F6FEB)](https://github.com/TomSchimansky/CustomTkinter)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/MrYao-repository/classroom-score-app/ci.yml?label=CI)](../../actions)
-[![Release](https://img.shields.io/github/v/release/MrYao-repository/classroom-score-app?label=release)](../../releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/DaDa2026-code/WinTally/ci.yml?label=CI)](../../actions)
+[![Release](https://img.shields.io/github/v/release/DaDa2026-code/WinTally?label=release)](../../releases)
 
 </div>
 
@@ -32,7 +32,7 @@
 | `website/WinTally.html` | 官网主页面，包含项目介绍、核心功能、积分规则、使用流程、下载与技术说明 |
 | `website/index.html` | Gitee Pages 根目录入口，自动跳转到 WinTally.html |
 
-页面无任何外部依赖，可直接把 `website/` 目录部署到 Gitee Pages 或 GitHub Pages。下载按钮中的 `{{DOWNLOAD_EXE_URL}}` / `{{DOWNLOAD_ZIP_URL}}` 为占位符，上线前替换为实际文件地址。
+页面无任何外部依赖，可直接把 `website/` 目录部署到 Gitee Pages 或 GitHub Pages。下载按钮中的 `https://github.com/DaDa2026-code/WinTally/releases/download/v1.0.3/WinTally-v1.0.3.exe` / `{{DOWNLOAD_ZIP_URL}}` 为占位符，上线前替换为实际文件地址。
 
 ## 界面预览
 
@@ -80,7 +80,7 @@
 ### 1. 获取代码
 
 ```bash
-git clone https://github.com/MrYao-repository/classroom-score-app.git
+git clone https://github.com/DaDa2026-code/WinTally.git
 cd classroom-score-app
 ```
 

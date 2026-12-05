@@ -127,7 +127,7 @@
 
 - 仓库不再附带真实课堂数据（`student_data.json` 已被忽略并由程序首次运行自动生成）
 
-[1.0.3]: https://github.com/MrYao-repository/classroom-score-app/releases/tag/v1.0.3
-[1.0.2]: https://github.com/MrYao-repository/classroom-score-app/releases/tag/v1.0.2
-[1.0.1]: https://github.com/MrYao-repository/classroom-score-app/releases/tag/v1.0.1
-[1.0.0]: https://github.com/MrYao-repository/classroom-score-app/releases/tag/v1.0.0
+[1.0.3]: https://github.com/DaDa2026-code/WinTally/releases/tag/v1.0.3
+[1.0.2]: https://github.com/DaDa2026-code/WinTally/releases/tag/v1.0.2
+[1.0.1]: https://github.com/DaDa2026-code/WinTally/releases/tag/v1.0.1
+[1.0.0]: https://github.com/DaDa2026-code/WinTally/releases/tag/v1.0.0
