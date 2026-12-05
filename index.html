@@ -992,6 +992,47 @@ pyinstaller -F -w -n "WinTally" --add-data "assets_proc;assets_proc" "WinTally.p
     </div>
   </section>
 
+
+  <!-- ============================ 更新日志 ============================ -->
+  <section class="section section--soft" id="changelog" data-nav="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-list"/></svg> 更新日志</span>
+        <h2 class="section-head__title">V1.1.0，<span class="accent">改动最大的一版</span></h2>
+        <p class="section-head__desc">新增学生详情页、45 人、分组 PK、多班级、课堂计时、数据中心与完整日志体系；移除排行榜、卡片阴影与投影模式。</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step reveal"><span class="flow-step__dot">1</span><h3>学生与人数</h3><p>学生详情页与个人积分档案、自定义人数最高 45 人、布局 2~6 列自适应并可滚动、学生增删。</p></div>
+        <div class="flow-step reveal"><span class="flow-step__dot">2</span><h3>课堂互动</h3><p>抽签不重复、键盘快捷键、可自定义的快捷积分规则、操作提示音、光荣榜、分组 PK、课堂计时器。</p></div>
+        <div class="flow-step reveal"><span class="flow-step__dot">3</span><h3>数据与班级</h3><p>每日快照、数据中心折线图、HTML 周报导出、数据备份与恢复、多班级独立存档。</p></div>
+        <div class="flow-step reveal"><span class="flow-step__dot">4</span><h3>界面与日志</h3><p>设置面板重构为分类导航、17 项偏好、分类菜单、实时 .log 日志与操作记录弹窗。</p></div>
+      </div>
+
+      <div class="flow-note reveal"><b>本次修复：</b>设置开关点击报错、日志文件不生成、「打开日志文件」按钮失效、窗口关闭瞬间的 TclError、设置面板控件溢出、图表首次绘制空白、卡片区无法容纳多人。完整记录见仓库 <b>CHANGELOG.md</b>。</div>
+    </div>
+  </section>
+
+  <!-- ============================ 常见问题 ============================ -->
+  <section class="section" id="faq" data-nav="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-check"/></svg> 常见问题</span>
+        <h2 class="section-head__title">上课前，<span class="accent">先看这几条</span></h2>
+        <p class="section-head__desc">来自实际使用中最常被问到的几个问题。</p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule reveal"><span class="rule__num">Q1</span><h3>需要安装 Python 吗？</h3><p>不需要。直接下载 Release 里的 exe，双击即用。想自己改代码才需要 Python 3.9+ 与 requirements.txt 里的依赖。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q2</span><h3>能放多少个学生？</h3><p>1~45 人。在「菜单 → 学生管理」里直接输入人数，卡片会自动调整为 2~6 列并等比缩放，人多时可以上下滚动。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q3</span><h3>升级会丢分吗？</h3><p>不会。积分存在 exe 同级的 student_data.json，替换 exe 时保留该文件即可续分；旧版存档也会自动补齐新字段。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q4</span><h3>数据会联网上传吗？</h3><p>不会。程序纯本地运行，不联网、不依赖数据库、不上传任何师生信息，仓库内也不含真实名单。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q5</span><h3>误删了数据怎么办？</h3><p>在「菜单 → 设置 → 数据」里可从备份恢复；恢复前程序会自动备份当前数据，导出备份为单个 JSON 文件，方便U盘带走。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q6</span><h3>日志文件在哪？</h3><p>与程序同目录，名为 WinTally日志_年月日_时分秒.log，实时写入。侧栏「查看操作记录」可直接阅读并打开文件。</p></article>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================ 下载与仓库（页面末尾统一入口） ============================ -->
   <section class="section" id="downloads" data-nav="projects">
     <div class="container">
@@ -1061,46 +1102,6 @@ python WinTally.py</code>
 </main>
 
 <!-- ============================ 页脚 ============================ -->
-
-  <!-- ============================ 更新日志 ============================ -->
-  <section class="section section--soft" id="changelog" data-nav="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-list"/></svg> 更新日志</span>
-        <h2 class="section-head__title">V1.1.0，<span class="accent">改动最大的一版</span></h2>
-        <p class="section-head__desc">新增学生详情页、45 人、分组 PK、多班级、课堂计时、数据中心与完整日志体系；移除排行榜、卡片阴影与投影模式。</p>
-      </div>
-
-      <div class="flow">
-        <div class="flow-step reveal"><span class="flow-step__dot">1</span><h3>学生与人数</h3><p>学生详情页与个人积分档案、自定义人数最高 45 人、布局 2~6 列自适应并可滚动、学生增删。</p></div>
-        <div class="flow-step reveal"><span class="flow-step__dot">2</span><h3>课堂互动</h3><p>抽签不重复、键盘快捷键、可自定义的快捷积分规则、操作提示音、光荣榜、分组 PK、课堂计时器。</p></div>
-        <div class="flow-step reveal"><span class="flow-step__dot">3</span><h3>数据与班级</h3><p>每日快照、数据中心折线图、HTML 周报导出、数据备份与恢复、多班级独立存档。</p></div>
-        <div class="flow-step reveal"><span class="flow-step__dot">4</span><h3>界面与日志</h3><p>设置面板重构为分类导航、17 项偏好、分类菜单、实时 .log 日志与操作记录弹窗。</p></div>
-      </div>
-
-      <div class="flow-note reveal"><b>本次修复：</b>设置开关点击报错、日志文件不生成、「打开日志文件」按钮失效、窗口关闭瞬间的 TclError、设置面板控件溢出、图表首次绘制空白、卡片区无法容纳多人。完整记录见仓库 <b>CHANGELOG.md</b>。</div>
-    </div>
-  </section>
-
-  <!-- ============================ 常见问题 ============================ -->
-  <section class="section" id="faq" data-nav="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-check"/></svg> 常见问题</span>
-        <h2 class="section-head__title">上课前，<span class="accent">先看这几条</span></h2>
-        <p class="section-head__desc">来自实际使用中最常被问到的几个问题。</p>
-      </div>
-
-      <div class="rules-grid">
-        <article class="rule reveal"><span class="rule__num">Q1</span><h3>需要安装 Python 吗？</h3><p>不需要。直接下载 Release 里的 exe，双击即用。想自己改代码才需要 Python 3.9+ 与 requirements.txt 里的依赖。</p></article>
-        <article class="rule reveal"><span class="rule__num">Q2</span><h3>能放多少个学生？</h3><p>1~45 人。在「菜单 → 学生管理」里直接输入人数，卡片会自动调整为 2~6 列并等比缩放，人多时可以上下滚动。</p></article>
-        <article class="rule reveal"><span class="rule__num">Q3</span><h3>升级会丢分吗？</h3><p>不会。积分存在 exe 同级的 student_data.json，替换 exe 时保留该文件即可续分；旧版存档也会自动补齐新字段。</p></article>
-        <article class="rule reveal"><span class="rule__num">Q4</span><h3>数据会联网上传吗？</h3><p>不会。程序纯本地运行，不联网、不依赖数据库、不上传任何师生信息，仓库内也不含真实名单。</p></article>
-        <article class="rule reveal"><span class="rule__num">Q5</span><h3>误删了数据怎么办？</h3><p>在「菜单 → 设置 → 数据」里可从备份恢复；恢复前程序会自动备份当前数据，导出备份为单个 JSON 文件，方便U盘带走。</p></article>
-        <article class="rule reveal"><span class="rule__num">Q6</span><h3>日志文件在哪？</h3><p>与程序同目录，名为 WinTally日志_年月日_时分秒.log，实时写入。侧栏「查看操作记录」可直接阅读并打开文件。</p></article>
-      </div>
-    </div>
-  </section>
 
 <footer class="site-footer">
   <div class="container">
