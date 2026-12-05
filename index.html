@@ -29,7 +29,7 @@
      【Gitee Pages 部署】
      1. 将本文件作为仓库根目录的 index.html 提交，Gitee Pages 服务目录选根目录。
      2. 本页无任何外部依赖（字体 / 脚本 / 图片均内联），子路径部署无需改资源地址。
-     3. 下载链接已指向 GitHub Release v1.0.3 的实际安装包与源码归档，可直接点击下载。
+     3. 下载链接已指向 GitHub Release v1.1.0 的实际安装包与源码归档，可直接点击下载。
      ============================================================ -->
 <style>
 /* ---------- 1. 设计变量：与桌面程序 THEME 字典保持一致 ---------- */
@@ -620,7 +620,10 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
       <ul class="nav__links">
         <li><a class="nav__link" href="#home">首页</a></li>
         <li><a class="nav__link" href="#projects">项目</a></li>
+        <li><a class="nav__link" href="#features">功能</a></li>
+        <li><a class="nav__link" href="#shortcuts">快捷键</a></li>
         <li><a class="nav__link" href="#tech">技术</a></li>
+        <li><a class="nav__link" href="#changelog">更新</a></li>
       </ul>
 
       <div class="nav__actions">
@@ -642,12 +645,12 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
     <div class="container">
       <div class="hero__grid">
         <div class="hero__copy reveal">
-          <span class="hero__tag"><i></i> V1.0.3 · MIT 开源</span>
+          <span class="hero__tag"><i></i> V1.1.0 · MIT 开源</span>
           <h1 class="hero__title">Win<span class="accent">Tally</span>
             <small>Classroom Score Board</small>
           </h1>
           <p class="hero__lead">为每一节课的即时反馈，<span class="hero__shine">都刚刚好</span>。</p>
-          <p class="hero__desc">老师上课时打开它，六个学生卡片一字排开，点名、加分、扣分、抽人、排名、导出，一步到位。不联网、不依赖数据库、不需要服务端。</p>
+          <p class="hero__desc">老师上课时打开它，学生卡片整齐排开，点名、加分、扣分、抽人、排行、分组、计时、导出，一步到位。人数支持 1~45 人自由设定，卡片随人数自动缩放，人多时点开卡片即可进入该生的详情页操作。不联网、不依赖数据库、不需要服务端。</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">
               <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg> 了解项目
@@ -657,7 +660,7 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
             </a>
           </div>
           <div class="hero__facts">
-            <span class="fact"><b>6 人卡片</b> · 3×2 布局</span>
+            <span class="fact"><b>1~45 人</b> · 卡片自适应</span>
             <span class="fact"><b>一键加减分</b></span>
             <span class="fact"><b>自动存档</b></span>
             <span class="fact"><b>深浅双主题</b></span>
@@ -799,6 +802,7 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
         <button class="filter" type="button" data-filter="visual">表现力</button>
         <button class="filter" type="button" data-filter="window">窗口</button>
         <button class="filter" type="button" data-filter="adapt">适配与记录</button>
+        <button class="filter" type="button" data-filter="data">数据与班级</button>
       </div>
 
       <div class="features-grid" id="featuresGrid">
@@ -807,7 +811,7 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
         <article class="feature reveal" data-cat="score"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-refresh"/></svg></span><h3 class="feature__title">全局清零</h3></div><p class="feature__desc">顶部「全清」把所有分数归零，二次确认后执行，避免误触。</p><span class="feature__cat">计分</span></article>
         <article class="feature reveal" data-cat="score"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-undo"/></svg></span><h3 class="feature__title">撤销 / 重做</h3></div><p class="feature__desc">双栈实现，加减分、清零、改名等操作均可回退与重放。</p><span class="feature__cat">计分</span></article>
         <article class="feature reveal" data-cat="tool"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-dice"/></svg></span><h3 class="feature__title">随机点名</h3></div><p class="feature__desc">姓名高速滚动，点「停止抽选」定人并展示头像。</p><span class="feature__cat">课堂工具</span></article>
-        <article class="feature reveal" data-cat="tool"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-trophy"/></svg></span><h3 class="feature__title">积分排行榜</h3></div><p class="feature__desc">独立窗口按分数降序排列，前三名用 🥇🥈🥉 标记。</p><span class="feature__cat">课堂工具</span></article>
+        <article class="feature reveal" data-cat="tool"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-trophy"/></svg></span><h3 class="feature__title">光荣榜</h3></div><p class="feature__desc">今日之星前三名颁奖卡 + 全班完整排名，可滚动查看。</p><span class="feature__cat">课堂工具</span></article>
         <article class="feature reveal" data-cat="tool"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-download"/></svg></span><h3 class="feature__title">导出积分表</h3></div><p class="feature__desc">生成 课堂积分表_YYYYMMDD_HHMMSS.csv，UTF-8 with BOM，Excel 直开不乱码。</p><span class="feature__cat">课堂工具</span></article>
         <article class="feature reveal" data-cat="visual"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-star"/></svg></span><h3 class="feature__title">里程碑庆祝</h3></div><p class="feature__desc">每跨过 10 分整数节点，随机弹出奖牌 / 星星 / 奖杯 / 点赞贴纸。</p><span class="feature__cat">表现力</span></article>
         <article class="feature reveal" data-cat="visual"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-sun"/></svg></span><h3 class="feature__title">深浅双主题</h3></div><p class="feature__desc">一键切换，配色、背景图、按钮样式整体联动，选择持久化。</p><span class="feature__cat">表现力</span></article>
@@ -819,6 +823,25 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
         <article class="feature reveal" data-cat="adapt"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-list"/></svg></span><h3 class="feature__title">操作日志</h3></div><p class="feature__desc">滚动记录「谁加了几分、谁被抽中、何时导出」，底部状态栏同步提示。</p><span class="feature__cat">适配与记录</span></article>
         <article class="feature reveal" data-cat="adapt"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-monitor"/></svg></span><h3 class="feature__title">高 DPI 清晰渲染</h3></div><p class="feature__desc">启动时声明 DPI 感知，100%–200% 缩放下文字与图标不发虚。</p><span class="feature__cat">适配与记录</span></article>
       </div>
+        <article class="feature reveal" data-cat="score"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-book"/></svg></span><h3 class="feature__title">学生详情页</h3></div><p class="feature__desc">单击任意卡片打开专属窗口：头像、当前积分、加减分大按钮、快捷规则与个人积分记录。</p><span class="feature__cat">计分</span></article>
+        <article class="feature reveal" data-cat="score"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-list"/></svg></span><h3 class="feature__title">个人积分档案</h3></div><p class="feature__desc">每次变动记录时间、原因、±分与变动后分数，每人保留 100 条，重启后仍可回看。</p><span class="feature__cat">计分</span></article>
+        <article class="feature reveal" data-cat="score"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-minus"/></svg></span><h3 class="feature__title">允许负分</h3></div><p class="feature__desc">可关闭 0 分下限，让积分扣成负数，适合更严厉的评价场景。</p><span class="feature__cat">计分</span></article>
+        <article class="feature reveal" data-cat="tool"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-window"/></svg></span><h3 class="feature__title">快捷积分规则</h3></div><p class="feature__desc">发言+2 / 优秀+5 / 违纪−3，先点选学生再点按钮即可加减；名称与分值可自定义。</p><span class="feature__cat">课堂工具</span></article>
+        <article class="feature reveal" data-cat="tool"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-dice"/></svg></span><h3 class="feature__title">抽签不重复</h3></div><p class="feature__desc">一轮内不重复抽到同一人，实时显示「本轮剩 N 人」，抽完自动开新一轮。</p><span class="feature__cat">课堂工具</span></article>
+        <article class="feature reveal" data-cat="tool"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-star"/></svg></span><h3 class="feature__title">分组 PK</h3></div><p class="feature__desc">按积分蛇形分配自动平分 2/3/4 组，显示各组总分，最高组高亮，支持全组加分。</p><span class="feature__cat">课堂工具</span></article>
+        <article class="feature reveal" data-cat="tool"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-refresh"/></svg></span><h3 class="feature__title">课堂计时器</h3></div><p class="feature__desc">1/3/5/10/15 分钟预设，开始/暂停/重置，剩余 10 秒变红，归零提示音 + 弹窗。</p><span class="feature__cat">课堂工具</span></article>
+        <article class="feature reveal" data-cat="visual"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-monitor"/></svg></span><h3 class="feature__title">操作提示音</h3></div><p class="feature__desc">加分、减分、抽中、光荣榜各有音调，后台线程播放不卡界面，可在设置关闭。</p><span class="feature__cat">表现力</span></article>
+        <article class="feature reveal" data-cat="visual"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-window"/></svg></span><h3 class="feature__title">圆角与界面缩放</h3></div><p class="feature__desc">窗口圆角四档可调，界面支持 90% / 100% / 110% 缩放，大小屏都合适。</p><span class="feature__cat">表现力</span></article>
+        <article class="feature reveal" data-cat="window"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-list"/></svg></span><h3 class="feature__title">分类菜单</h3></div><p class="feature__desc">标题栏「菜单」集中入口：数据中心、光荣榜、分组 PK、班级管理、课堂计时、学生管理与设置。</p><span class="feature__cat">窗口</span></article>
+        <article class="feature reveal" data-cat="window"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-save"/></svg></span><h3 class="feature__title">设置面板</h3></div><p class="feature__desc">左侧分类导航 + 分组卡片，17 项偏好可调，支持一键恢复默认。</p><span class="feature__cat">窗口</span></article>
+        <article class="feature reveal" data-cat="data"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-edit"/></svg></span><h3 class="feature__title">自定义人数（最高 45）</h3></div><p class="feature__desc">学生管理直接输入人数一次调整到位，增加自动补名，减少需确认，超 45 自动收敛。</p><span class="feature__cat">数据与班级</span></article>
+        <article class="feature reveal" data-cat="data"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-window"/></svg></span><h3 class="feature__title">布局自适应 + 滚动</h3></div><p class="feature__desc">按人数切换 2~6 列，内容等比缩放，卡片区可上下滚动，45 人也排得下。</p><span class="feature__cat">数据与班级</span></article>
+        <article class="feature reveal" data-cat="data"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-book"/></svg></span><h3 class="feature__title">多班级</h3></div><p class="feature__desc">每个班级独立存档，支持新建、切换、删除，换班不用清数据。</p><span class="feature__cat">数据与班级</span></article>
+        <article class="feature reveal" data-cat="data"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-monitor"/></svg></span><h3 class="feature__title">数据中心</h3></div><p class="feature__desc">三个概览卡（总分 / 本周加分 / 人数）＋ 本周每日加分折线图，随窗口自适应重绘。</p><span class="feature__cat">数据与班级</span></article>
+        <article class="feature reveal" data-cat="data"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-download"/></svg></span><h3 class="feature__title">周报导出</h3></div><p class="feature__desc">导出 HTML 周报：排名、本周进步、评语栏、每日加分表，自动用浏览器打开。</p><span class="feature__cat">数据与班级</span></article>
+        <article class="feature reveal" data-cat="data"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-save"/></svg></span><h3 class="feature__title">数据备份 / 恢复</h3></div><p class="feature__desc">整体打包为 JSON；恢复前自动备份当前数据，防止误操作丢失。</p><span class="feature__cat">数据与班级</span></article>
+        <article class="feature reveal" data-cat="adapt"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-list"/></svg></span><h3 class="feature__title">实时操作日志</h3></div><p class="feature__desc">启动即写 .log 并实时落盘，未捕获异常带完整堆栈；侧栏可弹窗查看、复制、直接打开。</p><span class="feature__cat">适配与记录</span></article>
+        <article class="feature reveal" data-cat="adapt"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-check"/></svg></span><h3 class="feature__title">每日快照</h3></div><p class="feature__desc">每次变动写入当天快照，保留最近 60 天，为趋势图与周报提供数据。</p><span class="feature__cat">适配与记录</span></article>
     </div>
   </section>
 
@@ -859,6 +882,27 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
       </div>
 
       <div class="flow-note reveal"><b>课堂中的循环：</b>随机点名 → 一键加分 / 扣分 → 跨过 10 分触发里程碑庆祝 → 需要时撤销或重做 → 下课前导出积分表 CSV。所有操作自动写入本地存档，关掉再开自动续分。</div>
+    </div>
+  </section>
+
+
+  <!-- ============================ 键盘快捷键 ============================ -->
+  <section class="section" id="shortcuts" data-nav="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-monitor"/></svg> 键盘快捷键</span>
+        <h2 class="section-head__title">手不离键盘，<span class="accent">点名加分更快</span></h2>
+        <p class="section-head__desc">上课时不用低头找鼠标，输入框获得焦点时会自动让路，不干扰改名等文字输入。</p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule reveal"><span class="rule__num">01</span><h3>快速加分</h3><p>按下对应的数字键，即可给该顺序的学生加分，分数立刻写进存档。</p><div class="rule__chips"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></article>
+        <article class="rule reveal"><span class="rule__num">02</span><h3>快速减分</h3><p>按住 Shift 再按数字键，给对应学生减 1 分，受「允许负分」开关约束。</p><div class="rule__chips"><span>Shift</span><span>+</span><span>数字键</span></div></article>
+        <article class="rule reveal"><span class="rule__num">03</span><h3>开始 / 停止点名</h3><p>空格键一键启动滚动，再按一次定人；开启「抽签不重复」时一轮内不会重复。</p><div class="rule__chips"><span>空格</span><span>滚动</span><span>定人</span></div></article>
+        <article class="rule reveal"><span class="rule__num">04</span><h3>撤销 / 重做</h3><p>误操作随时回退，改名、清零、快捷积分同样在撤销栈内。</p><div class="rule__chips"><span>Ctrl + Z</span><span>Ctrl + Y</span></div></article>
+        <article class="rule reveal"><span class="rule__num">05</span><h3>快捷积分</h3><p>先点一下学生卡片选中，再点侧栏「发言 / 优秀 / 违纪」按钮，规则与分值可自定义。</p><div class="rule__chips"><span>点选卡片</span><span>点规则</span></div></article>
+        <article class="rule reveal"><span class="rule__num">06</span><h3>随时可关</h3><p>担心误触数字键？在「设置 → 课堂」里一键关闭快捷键，行为立刻恢复默认。</p><div class="rule__chips"><span>设置 → 课堂</span><span>可关闭</span></div></article>
+      </div>
     </div>
   </section>
 
@@ -960,17 +1004,17 @@ pyinstaller -F -w -n "WinTally" --add-data "assets_proc;assets_proc" "WinTally.p
       <div class="resource-grid">
         <!-- 下载入口 -->
         <div class="download-card reveal">
-          <div class="download-card__head"><h3>下载安装包</h3><span class="version-tag">V1.0.3</span></div>
+          <div class="download-card__head"><h3>下载安装包</h3><span class="version-tag">V1.1.0</span></div>
           <ul>
-            <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>预编译 exe</b>：WinTally-v1.0.3.exe，Windows 10 / 11 64 位，双击即用。</span></li>
+            <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>预编译 exe</b>：WinTally-v1.1.0.exe，Windows 10 / 11 64 位，双击即用。</span></li>
             <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>源码运行</b>：Python 3.9+，依赖 customtkinter≥5.2.0、Pillow≥9.0.0。</span></li>
           </ul>
-          <!-- 下载地址指向 GitHub Release v1.0.3 -->
+          <!-- 下载地址指向 GitHub Release v1.1.0 -->
           <div class="download-actions">
-            <a class="btn btn--primary" href="https://github.com/DaDa2026-code/WinTally/releases/download/v1.0.3/WinTally-v1.0.3.exe" download>
+            <a class="btn btn--primary" href="https://github.com/DaDa2026-code/WinTally/releases/download/v1.1.0/WinTally-v1.1.0.exe" download>
               <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载安装包 .exe
             </a>
-            <a class="btn btn--outline" href="https://github.com/DaDa2026-code/WinTally/archive/refs/tags/v1.0.3.zip" download>
+            <a class="btn btn--outline" href="https://github.com/DaDa2026-code/WinTally/archive/refs/tags/v1.1.0.zip" download>
               <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载源码 .zip
             </a>
           </div>
@@ -1017,6 +1061,47 @@ python WinTally.py</code>
 </main>
 
 <!-- ============================ 页脚 ============================ -->
+
+  <!-- ============================ 更新日志 ============================ -->
+  <section class="section section--soft" id="changelog" data-nav="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-list"/></svg> 更新日志</span>
+        <h2 class="section-head__title">V1.1.0，<span class="accent">改动最大的一版</span></h2>
+        <p class="section-head__desc">新增学生详情页、45 人、分组 PK、多班级、课堂计时、数据中心与完整日志体系；移除排行榜、卡片阴影与投影模式。</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step reveal"><span class="flow-step__dot">1</span><h3>学生与人数</h3><p>学生详情页与个人积分档案、自定义人数最高 45 人、布局 2~6 列自适应并可滚动、学生增删。</p></div>
+        <div class="flow-step reveal"><span class="flow-step__dot">2</span><h3>课堂互动</h3><p>抽签不重复、键盘快捷键、可自定义的快捷积分规则、操作提示音、光荣榜、分组 PK、课堂计时器。</p></div>
+        <div class="flow-step reveal"><span class="flow-step__dot">3</span><h3>数据与班级</h3><p>每日快照、数据中心折线图、HTML 周报导出、数据备份与恢复、多班级独立存档。</p></div>
+        <div class="flow-step reveal"><span class="flow-step__dot">4</span><h3>界面与日志</h3><p>设置面板重构为分类导航、17 项偏好、分类菜单、实时 .log 日志与操作记录弹窗。</p></div>
+      </div>
+
+      <div class="flow-note reveal"><b>本次修复：</b>设置开关点击报错、日志文件不生成、「打开日志文件」按钮失效、窗口关闭瞬间的 TclError、设置面板控件溢出、图表首次绘制空白、卡片区无法容纳多人。完整记录见仓库 <b>CHANGELOG.md</b>。</div>
+    </div>
+  </section>
+
+  <!-- ============================ 常见问题 ============================ -->
+  <section class="section" id="faq" data-nav="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-check"/></svg> 常见问题</span>
+        <h2 class="section-head__title">上课前，<span class="accent">先看这几条</span></h2>
+        <p class="section-head__desc">来自实际使用中最常被问到的几个问题。</p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule reveal"><span class="rule__num">Q1</span><h3>需要安装 Python 吗？</h3><p>不需要。直接下载 Release 里的 exe，双击即用。想自己改代码才需要 Python 3.9+ 与 requirements.txt 里的依赖。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q2</span><h3>能放多少个学生？</h3><p>1~45 人。在「菜单 → 学生管理」里直接输入人数，卡片会自动调整为 2~6 列并等比缩放，人多时可以上下滚动。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q3</span><h3>升级会丢分吗？</h3><p>不会。积分存在 exe 同级的 student_data.json，替换 exe 时保留该文件即可续分；旧版存档也会自动补齐新字段。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q4</span><h3>数据会联网上传吗？</h3><p>不会。程序纯本地运行，不联网、不依赖数据库、不上传任何师生信息，仓库内也不含真实名单。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q5</span><h3>误删了数据怎么办？</h3><p>在「菜单 → 设置 → 数据」里可从备份恢复；恢复前程序会自动备份当前数据，导出备份为单个 JSON 文件，方便U盘带走。</p></article>
+        <article class="rule reveal"><span class="rule__num">Q6</span><h3>日志文件在哪？</h3><p>与程序同目录，名为 WinTally日志_年月日_时分秒.log，实时写入。侧栏「查看操作记录」可直接阅读并打开文件。</p></article>
+      </div>
+    </div>
+  </section>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
