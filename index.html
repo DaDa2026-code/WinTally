@@ -29,7 +29,7 @@
      【Gitee Pages 部署】
      1. 将本文件作为仓库根目录的 index.html 提交，Gitee Pages 服务目录选根目录。
      2. 本页无任何外部依赖（字体 / 脚本 / 图片均内联），子路径部署无需改资源地址。
-     3. 下载链接已指向 GitHub Release v1.1.0 的实际安装包与源码归档，可直接点击下载。
+     3. 下载链接已指向 GitHub Release v1.1.1 的实际安装包与源码归档，可直接点击下载。
      ============================================================ -->
 <style>
 /* ---------- 1. 设计变量：与桌面程序 THEME 字典保持一致 ---------- */
@@ -645,7 +645,7 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
     <div class="container">
       <div class="hero__grid">
         <div class="hero__copy reveal">
-          <span class="hero__tag"><i></i> V1.1.0 · MIT 开源</span>
+          <span class="hero__tag"><i></i> V1.1.1 · MIT 开源</span>
           <h1 class="hero__title">Win<span class="accent">Tally</span>
             <small>Classroom Score Board</small>
           </h1>
@@ -833,7 +833,7 @@ html[data-theme="dark"] .status-warn { color: #FCD34D; }
         <article class="feature reveal" data-cat="visual"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-monitor"/></svg></span><h3 class="feature__title">操作提示音</h3></div><p class="feature__desc">加分、减分、抽中、光荣榜各有音调，后台线程播放不卡界面，可在设置关闭。</p><span class="feature__cat">表现力</span></article>
         <article class="feature reveal" data-cat="visual"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-window"/></svg></span><h3 class="feature__title">圆角与界面缩放</h3></div><p class="feature__desc">窗口圆角四档可调，界面支持 90% / 100% / 110% 缩放，大小屏都合适。</p><span class="feature__cat">表现力</span></article>
         <article class="feature reveal" data-cat="window"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-list"/></svg></span><h3 class="feature__title">分类菜单</h3></div><p class="feature__desc">标题栏「菜单」集中入口：数据中心、光荣榜、分组 PK、班级管理、课堂计时、学生管理与设置。</p><span class="feature__cat">窗口</span></article>
-        <article class="feature reveal" data-cat="window"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-save"/></svg></span><h3 class="feature__title">设置面板</h3></div><p class="feature__desc">左侧分类导航 + 分组卡片，17 项偏好可调，支持一键恢复默认。</p><span class="feature__cat">窗口</span></article>
+        <article class="feature reveal" data-cat="window"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-save"/></svg></span><h3 class="feature__title">设置面板</h3></div><p class="feature__desc">左侧分类导航 + 分组卡片，18 项偏好可调，支持一键恢复默认。</p><span class="feature__cat">窗口</span></article>
         <article class="feature reveal" data-cat="data"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-edit"/></svg></span><h3 class="feature__title">自定义人数（最高 45）</h3></div><p class="feature__desc">学生管理直接输入人数一次调整到位，增加自动补名，减少需确认，超 45 自动收敛。</p><span class="feature__cat">数据与班级</span></article>
         <article class="feature reveal" data-cat="data"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-window"/></svg></span><h3 class="feature__title">布局自适应 + 滚动</h3></div><p class="feature__desc">按人数切换 2~6 列，内容等比缩放，卡片区可上下滚动，45 人也排得下。</p><span class="feature__cat">数据与班级</span></article>
         <article class="feature reveal" data-cat="data"><div class="feature__head"><span class="feature__icon"><svg class="icon"><use href="#i-book"/></svg></span><h3 class="feature__title">多班级</h3></div><p class="feature__desc">每个班级独立存档，支持新建、切换、删除，换班不用清数据。</p><span class="feature__cat">数据与班级</span></article>
@@ -998,8 +998,8 @@ pyinstaller -F -w -n "WinTally" --add-data "assets_proc;assets_proc" "WinTally.p
     <div class="container">
       <div class="section-head reveal">
         <span class="section-head__tag"><svg class="icon icon--sm"><use href="#i-list"/></svg> 更新日志</span>
-        <h2 class="section-head__title">V1.1.0，<span class="accent">改动最大的一版</span></h2>
-        <p class="section-head__desc">新增学生详情页、45 人、分组 PK、多班级、课堂计时、数据中心与完整日志体系；移除排行榜、卡片阴影与投影模式。</p>
+        <h2 class="section-head__title">V1.1.1，<span class="accent">改动最大的一版</span></h2>
+        <p class="section-head__desc">新增学生详情页、45 人、分组 PK、多班级、课堂计时、数据中心与完整日志体系；V1.1.1 起支持面板独立配色与「跟随系统」配色。</p>
       </div>
 
       <div class="flow">
@@ -1045,17 +1045,17 @@ pyinstaller -F -w -n "WinTally" --add-data "assets_proc;assets_proc" "WinTally.p
       <div class="resource-grid">
         <!-- 下载入口 -->
         <div class="download-card reveal">
-          <div class="download-card__head"><h3>下载安装包</h3><span class="version-tag">V1.1.0</span></div>
+          <div class="download-card__head"><h3>下载安装包</h3><span class="version-tag">V1.1.1</span></div>
           <ul>
-            <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>预编译 exe</b>：WinTally-v1.1.0.exe，Windows 10 / 11 64 位，双击即用。</span></li>
+            <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>预编译 exe</b>：WinTally-v1.1.1.exe，Windows 10 / 11 64 位，双击即用。</span></li>
             <li><svg class="icon icon--sm"><use href="#i-check"/></svg><span><b>源码运行</b>：Python 3.9+，依赖 customtkinter≥5.2.0、Pillow≥9.0.0。</span></li>
           </ul>
-          <!-- 下载地址指向 GitHub Release v1.1.0 -->
+          <!-- 下载地址指向 GitHub Release v1.1.1 -->
           <div class="download-actions">
-            <a class="btn btn--primary" href="https://github.com/DaDa2026-code/WinTally/releases/download/v1.1.0/WinTally-v1.1.0.exe" download>
+            <a class="btn btn--primary" href="https://github.com/DaDa2026-code/WinTally/releases/download/v1.1.1/WinTally-v1.1.1.exe" download>
               <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载安装包 .exe
             </a>
-            <a class="btn btn--outline" href="https://github.com/DaDa2026-code/WinTally/archive/refs/tags/v1.1.0.zip" download>
+            <a class="btn btn--outline" href="https://github.com/DaDa2026-code/WinTally/archive/refs/tags/v1.1.1.zip" download>
               <svg class="icon icon--sm"><use href="#i-download"/></svg> 下载源码 .zip
             </a>
           </div>

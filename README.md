@@ -21,7 +21,7 @@
 
 它不联网、不依赖数据库、不需要安装服务端：所有状态存在同目录一个 `student_data.json` 里，关掉再开自动续分。素材全部为本地 PNG，界面用 `customtkinter` 绘制，支持深浅双主题与高分屏。
 
-当前版本：**V1.1.0**（功能大幅扩充：学生详情页、45 人、分组 PK、多班级、课堂计时、数据中心、数据备份、完整日志体系）。
+当前版本：**V1.1.1**（在 V1.1.1 大幅扩充的基础上，新增面板独立配色与「跟随系统」配色，并修正标题栏按钮顺序与开关滑块可见性）。
 
 ## 项目官网
 
@@ -32,7 +32,7 @@
 | `website/WinTally.html` | 官网主页面，包含项目介绍、核心功能、积分规则、使用流程、下载与技术说明 |
 | `website/index.html` | Gitee Pages 根目录入口，自动跳转到 WinTally.html |
 
-页面无任何外部依赖，可直接把 `website/` 目录部署到 Gitee Pages 或 GitHub Pages。下载按钮中的 `https://github.com/DaDa2026-code/WinTally/releases/download/v1.1.0/WinTally-v1.1.0.exe` / `{{DOWNLOAD_ZIP_URL}}` 为占位符，上线前替换为实际文件地址。
+页面无任何外部依赖，可直接把 `website/` 目录部署到 Gitee Pages 或 GitHub Pages。下载按钮中的 `https://github.com/DaDa2026-code/WinTally/releases/download/v1.1.1/WinTally-v1.1.1.exe` / `{{DOWNLOAD_ZIP_URL}}` 为占位符，上线前替换为实际文件地址。
 
 ## 界面预览
 
@@ -279,7 +279,10 @@ WinTally/
 
 | 文件 | 平台 | 说明 |
 | :--- | :--- | :--- |
-| [`WinTally-v1.0.3.exe`](../../releases/download/v1.1.0/WinTally-v1.1.0.exe) | Windows 10 / 11 64 位 | 双击即用，无需 Python（发布 v1.0.3 后请上传对应安装包） |
+| [`WinTally-v1.1.1.exe`](../../releases/download/v1.1.1/WinTally-v1.1.1.exe) | Windows 10 / 11 64 位 | 当前版本，双击即用，无需 Python |
+
+历史版本同样保留在 Releases 中：`v1.1.0`、`v1.0.3`、`v1.0.2`、`v1.0.1`、`v1.0.0`。
+本地归档目录 `releases/` 也保存了各版本安装包（不纳入 git，避免仓库膨胀）。
 
 > 首次运行会在 exe 同级目录生成 `student_data.json`。请把它放在可写目录（桌面、文档、D 盘均可），不要放进 `Program Files`；升级版本时保留该文件即可续分。
 

@@ -14,6 +14,7 @@ import time
 import atexit
 import threading
 import traceback
+from functools import wraps
 import webbrowser
 import tkinter
 from tkinter import messagebox, filedialog
@@ -202,13 +203,14 @@ THEME = {
 DATA_FILE = os.path.join(app_dir(), "student_data.json")
 
 APP_NAME = "WinTally"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 WEBSITE_URL = "https://dada2026-code.github.io/WinTally/"
 GITHUB_URL = "https://github.com/DaDa2026-code/WinTally"
 GITEE_URL = "https://gitee.com/dada_2026/WinTally"
 
 DEFAULT_DATA = {
     "theme": "light",
+    "panel_theme": "dark",
     "always_on_top": False,
     "point_value": 1,
     # 外观与动效偏好，设置面板里可改
@@ -250,6 +252,29 @@ DEFAULT_DATA = {
 _EARLY_ERRORS = []
 
 
+def _os_is_dark():
+    """读取 Windows 当前的「应用模式」是否为深色。
+
+    不用 customtkinter 的 get_appearance_mode()——它返回的是本程序设置过
+    的模式，刚切换时会滞后，导致「跟随系统」解析到错误的配色。
+    """
+    try:
+        import winreg
+        key = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key) as k:
+            val, _ = winreg.QueryValueEx(k, "AppsUseLightTheme")
+            return int(val) == 0
+    except Exception:
+        return False
+
+
+def resolve_theme(name):
+    """把 light / dark / system 解析成 THEME 里真实存在的键。"""
+    if name == "system":
+        return "dark" if _os_is_dark() else "light"
+    return name if name in THEME else "light"
+
+
 def load_data():
     if os.path.exists(DATA_FILE):
         try:
@@ -259,8 +284,10 @@ def load_data():
                 raise ValueError("存档根节点不是对象")
             for k, v in DEFAULT_DATA.items():
                 data.setdefault(k, v if not isinstance(v, dict) else v.copy())
-            if data["theme"] not in THEME:
+            if data["theme"] not in ("light", "dark", "system"):
                 data["theme"] = DEFAULT_DATA["theme"]
+            if data.get("panel_theme") not in ("dark", "light", "system"):
+                data["panel_theme"] = "dark"
             if data["point_value"] not in (1, 2, 5):
                 data["point_value"] = DEFAULT_DATA["point_value"]
             if data.get("corner_radius") not in (0, 10, 14, 16, 20, 24):
@@ -322,8 +349,10 @@ def validate_data(data):
         raise ValueError("备份内容不是有效对象")
     for k, v in DEFAULT_DATA.items():
         data.setdefault(k, v if not isinstance(v, dict) else v.copy())
-    if data.get("theme") not in ("light", "dark"):
+    if data.get("theme") not in ("light", "dark", "system"):
         data["theme"] = "light"
+    if data.get("panel_theme") not in ("dark", "light", "system"):
+        data["panel_theme"] = "dark"
     try:
         data["point_value"] = max(1, int(data.get("point_value", 1)))
     except Exception:
@@ -573,7 +602,7 @@ class ScoreApp(ctk.CTk):
         self._prev_geom = "1200x740"
 
         ctk.set_appearance_mode(self.current_theme)
-        self.c = THEME[self.current_theme]
+        self.c = THEME[resolve_theme(self.current_theme)]
         # 启动即置顶：与「窗口置顶」任一开启即置顶
         self.attributes("-topmost",
                         bool(self.all_data["always_on_top"] or self.start_topmost))
@@ -637,6 +666,45 @@ class ScoreApp(ctk.CTk):
             im = self._load_image("avatars", f"student-{safe_idx:02d}.png", size=size)
             self.avatar_imgs[key] = ctk.CTkImage(light_image=im, dark_image=im, size=size)
         return self.avatar_imgs[key]
+
+    # ---------- 面板配色 ----------
+    def _panel_palette(self):
+        """弹出面板使用的配色：默认深色，可在设置里改为浅色或跟随系统。"""
+        mode = self.all_data.get("panel_theme", "dark")
+        if mode == "light":
+            return THEME["light"]
+        if mode == "system":
+            return THEME["dark"] if resolve_theme("system") == "dark" else THEME["light"]
+        return THEME["dark"]
+
+    def _panel_theme_scope(func):
+        """构建面板期间临时切换到面板配色，构建结束立即还原主窗配色。
+
+        面板是独立窗口，控件颜色在创建时即固定；这样面板可以有独立的
+        深浅配色，而不必跟着主窗一起变。用 finally 保证异常时也能还原。
+        """
+        @wraps(func)
+        def wrapper(self, *args, **kwargs):
+            prev = self.c
+            self.c = self._panel_palette()
+            try:
+                return func(self, *args, **kwargs)
+            finally:
+                self.c = prev
+        return wrapper
+
+    def set_panel_theme(self, label):
+        """面板配色：深色 / 浅色 / 跟随系统。"""
+        mode = {"深色": "dark", "浅色": "light", "跟随系统": "system"}.get(label, "dark")
+        self.all_data["panel_theme"] = mode
+        save_data(self.all_data)
+        # 重建设置面板，让已打开的面板立即换色
+        if self.settings_win and self.settings_win.winfo_exists():
+            self.settings_win.destroy()
+            self.settings_win = None
+            self.open_settings()
+        else:
+            self.add_log(f"面板配色：{label}")
 
     # ---------- 界面搭建 ----------
     def build_ui(self):
@@ -825,6 +893,7 @@ class ScoreApp(ctk.CTk):
         self.close_menu()
 
     # ================= 设置窗口 =================
+    @_panel_theme_scope
     def open_settings(self):
         """打开设置面板：左侧分类导航 + 右侧分组卡片，可滚动查看全部选项。"""
         self.close_menu()
@@ -846,14 +915,15 @@ class ScoreApp(ctk.CTk):
         for w in (bar, ttl):
             w.bind("<Button-1>", win.start_drag)
             w.bind("<B1-Motion>", win.do_drag)
-        ctk.CTkButton(bar, text="", image=self.ctk_icon("icon-minus", (20, 20)),
-                      width=32, height=32, corner_radius=8,
-                      fg_color=self.c["header_a"], hover_color=self.c["header_b"],
-                      command=win.withdraw).pack(side="right", padx=(0, 6), pady=10)
+        # 先 pack 的靠最右：叉号在右、减号在其左侧（与 Windows 习惯一致）
         ctk.CTkButton(bar, text="", image=self.ctk_icon("icon-close", (20, 20)),
                       width=32, height=32, corner_radius=8,
                       fg_color=self.c["header_a"], hover_color="#E5484D",
                       command=win.close).pack(side="right", padx=(0, 12), pady=10)
+        ctk.CTkButton(bar, text="", image=self.ctk_icon("icon-minus", (20, 20)),
+                      width=32, height=32, corner_radius=8,
+                      fg_color=self.c["header_a"], hover_color=self.c["header_b"],
+                      command=win.withdraw).pack(side="right", padx=(0, 6), pady=10)
 
         # ---------- 左侧分类导航 ----------
         nav = ctk.CTkFrame(win, width=178, corner_radius=0,
@@ -990,9 +1060,19 @@ class ScoreApp(ctk.CTk):
             if subtitle:
                 ctk.CTkLabel(box, text=subtitle, font=("微软雅黑", 11),
                              text_color=c["status_text"], anchor="w").pack(anchor="w")
+            # 滑块（白圆点）在浅底上易与背景融为一体，这里给明确的
+            # 轨道底色与描边，关闭 / 开启两种状态都能看出圆形
+            _bg = c["card_bg"].lstrip("#")
+            light = sum(int(_bg[i:i + 2], 16) for i in (0, 2, 4)) > 384
+            knob = "#F1F5F9" if light else "#FFFFFF"
             sw = ctk.CTkSwitch(r, text="", width=46, height=26,
                                 switch_width=40, switch_height=22,
-                                progress_color=c["score_color"], button_color="white",
+                                fg_color="#94A3B8" if light else "#475569",
+                                progress_color=c["score_color"],
+                                button_color=knob,
+                                button_hover_color="#E2E8F0" if light else "#F1F5F9",
+                                border_width=2,
+                                border_color="#64748B" if light else "#94A3B8",
                                 command=lambda: setter(not getter()))
             if getter():
                 sw.select()
@@ -1066,11 +1146,19 @@ class ScoreApp(ctk.CTk):
         # ================= 外观 =================
         if page == "appearance":
             g = group("主题")
-            seg_row(g, "配色模式", "深色更护眼，浅色更清爽",
-                    ["浅色", "深色"],
-                    "浅色" if self.current_theme == "light" else "深色",
-                    lambda v: self.set_theme("light" if v == "浅色" else "dark"),
-                    width=160)
+            _theme_label = {"light": "浅色", "dark": "深色", "system": "跟随系统"}
+            seg_row(g, "配色模式", "主窗口配色；跟随系统会随 Windows 深浅色自动切换",
+                    ["浅色", "深色", "跟随系统"],
+                    _theme_label.get(self.current_theme, "浅色"),
+                    lambda v: self.set_theme({"浅色": "light", "深色": "dark",
+                                              "跟随系统": "system"}.get(v, "light")),
+                    width=240)
+
+            _panel_label = {"dark": "深色", "light": "浅色", "system": "跟随系统"}
+            seg_row(g, "面板配色", "设置、数据、详情等弹出窗口的默认配色",
+                    ["深色", "浅色", "跟随系统"],
+                    _panel_label.get(self.all_data.get("panel_theme", "dark"), "深色"),
+                    self.set_panel_theme, width=240)
             seg_row(g, "界面缩放", "同时缩放文字与控件",
                     ["90%", "100%", "110%"],
                     f"{int(self.all_data['ui_scale'] * 100)}%",
@@ -1177,15 +1265,17 @@ class ScoreApp(ctk.CTk):
         return {0: "直角", 10: "小", 16: "中", 24: "大"}.get(radius, "中")
 
     def set_theme(self, theme):
-        if theme not in THEME or theme == self.current_theme:
+        """切换配色模式：light / dark / system（跟随 Windows）。"""
+        if theme not in ("light", "dark", "system") or theme == self.current_theme:
             return
         self.current_theme = theme
-        self.c = THEME[theme]
+        self.c = THEME[resolve_theme(theme)]
         ctk.set_appearance_mode(theme)
         self.all_data["theme"] = theme
         save_data(self.all_data)
         self.apply_theme()
-        self.add_log(f"切换为{'深色' if theme == 'dark' else '浅色'}模式")
+        label = {"light": "浅色", "dark": "深色", "system": "跟随系统"}.get(theme, theme)
+        self.add_log(f"配色模式：{label}")
 
     def set_corner_radius(self, label):
         radius = {"直角": 0, "小": 10, "中": 16, "大": 24}.get(label, 16)
@@ -1381,7 +1471,7 @@ class ScoreApp(ctk.CTk):
         save_data(self.all_data)
         # 重新加载各项
         self.current_theme = self.all_data["theme"]
-        self.c = THEME[self.current_theme]
+        self.c = THEME[resolve_theme(self.current_theme)]
         ctk.set_appearance_mode(self.current_theme)
         self.corner_radius = self.all_data["corner_radius"]
         self.score_anim = self.all_data["score_anim"]
@@ -1485,12 +1575,14 @@ class ScoreApp(ctk.CTk):
     def _refresh_selection(self):
         """刷新卡片选中态：选中的卡片用主题色加粗描边。"""
         sel = self.selected_student
+        # 卡片属于主窗，始终取主窗配色（面板构建期间 self.c 会临时换成面板配色）
+        main_c = THEME[resolve_theme(self.current_theme)]
         for name, card in self.card_frames.items():
             try:
                 if name == sel:
-                    card.configure(border_width=3, border_color=self.c["score_color"])
+                    card.configure(border_width=3, border_color=main_c["score_color"])
                 else:
-                    card.configure(border_width=1, border_color=self.c["card_border"])
+                    card.configure(border_width=1, border_color=main_c["card_border"])
             except Exception:
                 pass
 
@@ -1556,6 +1648,7 @@ class ScoreApp(ctk.CTk):
         self._refresh_selection()
 
     # ---------- 光荣榜 ----------
+    @_panel_theme_scope
     def open_honor(self):
         """光荣榜：展示当前积分前三名与全班排名。"""
         self.close_menu()
@@ -1665,6 +1758,7 @@ class ScoreApp(ctk.CTk):
                 totals[dates[dates.index(today) - 1]] if dates.index(today) > 0 else 0)
         return gains
 
+    @_panel_theme_scope
     def open_data(self):
         """数据中心：本周趋势图 + 各学生占比 + 周报导出。"""
         self.close_menu()
@@ -1734,7 +1828,7 @@ class ScoreApp(ctk.CTk):
             if not cv.winfo_exists():
                 return
             cv.delete("all")
-            c = self.c
+            c = self._panel_palette()
             # 窗口刚创建时画布可能还没完成映射（宽高为 1），这里做尺寸兜底，
             # 保证第一次绘制就能出图；映射后 <Configure> 会再精确重画一次。
             w = cv.winfo_width()
@@ -1842,6 +1936,7 @@ class ScoreApp(ctk.CTk):
             messagebox.showerror("导出失败", f"无法生成周报：\n{e}")
 
     # ================= 学生管理 =================
+    @_panel_theme_scope
     def open_students(self):
         """学生管理：增删学生、调整人数。"""
         self.close_menu()
@@ -2014,6 +2109,7 @@ class ScoreApp(ctk.CTk):
             self._render_student_rows()
 
     # ================= 分组 PK =================
+    @_panel_theme_scope
     def open_group(self):
         """分组 PK：把全班平均分成若干组，按组统计总分。"""
         self.close_menu()
@@ -2154,6 +2250,7 @@ class ScoreApp(ctk.CTk):
             self._group_add(gname)
 
     # ================= 多班级 =================
+    @_panel_theme_scope
     def open_class_mgr(self):
         """班级管理：新建、切换、删除班级，每个班独立存档。"""
         self.close_menu()
@@ -2273,6 +2370,7 @@ class ScoreApp(ctk.CTk):
         self.add_log(f"🏫 已删除班级：{name}")
 
     # ================= 课堂计时器 =================
+    @_panel_theme_scope
     def open_timer(self):
         """课堂计时器：倒计时到点提示。"""
         self.close_menu()
@@ -2399,6 +2497,7 @@ class ScoreApp(ctk.CTk):
             pass
 
     # ================= 操作记录弹窗 =================
+    @_panel_theme_scope
     def open_log_viewer(self):
         """弹窗查看本次运行的完整操作记录。"""
         self.close_menu()
@@ -2496,6 +2595,7 @@ class ScoreApp(ctk.CTk):
             messagebox.showerror("打开失败", f"无法打开日志文件：\n{path}\n{e}")
 
     # ================= 快捷规则编辑 =================
+    @_panel_theme_scope
     def open_rule_editor(self):
         """编辑侧栏那三条快捷积分规则的名称与分值。"""
         self.close_menu()
@@ -2656,8 +2756,8 @@ class ScoreApp(ctk.CTk):
 
     def _reload_after_restore(self):
         """恢复数据后，把界面与内存状态同步到新数据。"""
-        self.c = THEME[self.all_data["theme"]]
         self.current_theme = self.all_data["theme"]
+        self.c = THEME[resolve_theme(self.current_theme)]
         ctk.set_appearance_mode(self.current_theme)
         self.point_value = self.all_data["point_value"]
         self.corner_radius = self.all_data["corner_radius"]
@@ -2698,6 +2798,7 @@ class ScoreApp(ctk.CTk):
         except Exception:
             pass
 
+    @_panel_theme_scope
     def open_student_detail(self, name, keep_selection=False):
         """打开学生详情页：大号积分、加减分、快捷规则、个人积分记录。"""
         self.close_menu()
@@ -2851,6 +2952,7 @@ class ScoreApp(ctk.CTk):
             self.open_student_detail(name, keep_selection=True)
 
     # ================= 关于窗口 =================
+    @_panel_theme_scope
     def open_about(self):
         """打开关于面板，展示软件名称、版本与官网链接。"""
         self.close_menu()
@@ -3129,6 +3231,9 @@ class ScoreApp(ctk.CTk):
         self.repeat_sw = ctk.CTkSwitch(
             self.roll_display, text="不重复", font=("微软雅黑", 11),
             width=36, height=20, switch_width=34, switch_height=18,
+            fg_color=self.c["card_border"], progress_color=self.c["score_color"],
+            button_color="#FFFFFF", button_hover_color="#FFFFFF",
+            border_width=2,
             command=self.toggle_roll_repeat)
         if self.roll_no_repeat:
             self.repeat_sw.select()
@@ -3227,8 +3332,10 @@ class ScoreApp(ctk.CTk):
         self._refresh_selection()
 
     def toggle_theme(self):
-        self.current_theme = "dark" if self.current_theme == "light" else "light"
-        self.c = THEME[self.current_theme]
+        """标题栏按钮：在 浅色 → 深色 → 跟随系统 之间轮换。"""
+        order = {"light": "dark", "dark": "system", "system": "light"}
+        self.current_theme = order.get(self.current_theme, "light")
+        self.c = THEME[resolve_theme(self.current_theme)]
         ctk.set_appearance_mode(self.current_theme)
         self.all_data["theme"] = self.current_theme
         save_data(self.all_data)
